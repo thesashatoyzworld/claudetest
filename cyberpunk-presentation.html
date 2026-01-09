@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyberpunk Presentation Template</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Цветовая палитра */
+            --bg-primary: #0A1628;
+            --bg-secondary: #0F2847;
+            --neon-yellow: #CCFF00;
+            --neon-magenta: #FF00FF;
+            --neon-orange: #FF6B00;
+            --neon-cyan: #00FFFF;
+            --neon-pink: #FF3366;
+            --neon-purple: #9D4EDD;
+            --text-white: #FFFFFF;
+            --text-muted: rgba(255, 255, 255, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-white);
+            min-height: 100vh;
+        }
+
+        /* Контейнер презентации */
+        .presentation {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4px;
+            padding: 4px;
+            min-height: 100vh;
+        }
+
+        /* Базовый слайд */
+        .slide {
+            position: relative;
+            aspect-ratio: 3/4;
+            background: var(--bg-primary);
+            padding: 30px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Заголовок лаборатории */
+        .lab-header {
+            font-size: 10px;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        /* Номер слайда */
+        .slide-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 48px;
+            font-weight: bold;
+            line-height: 1;
+        }
+
+        .slide-number span {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-left: 5px;
+        }
+
+        /* Вертикальный текст */
+        .vertical-text {
+            position: absolute;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 72px;
+            letter-spacing: 8px;
+            opacity: 0.15;
+        }
+
+        .vertical-text.left {
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%) rotate(180deg);
+        }
+
+        .vertical-text.right {
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        /* Главный заголовок */
+        .main-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 64px;
+            line-height: 0.9;
+            letter-spacing: -2px;
+            margin: auto 0;
+        }
+
+        /* Градиентные персонажи */
+        .character {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 70%;
+            height: 80%;
+            opacity: 0.9;
+        }
+
+        /* Слайд 1 - Синий с жёлтым */
+        .slide-1 {
+            background: linear-gradient(180deg, #0A1628 0%, #0F2847 100%);
+        }
+
+        .slide-1 .main-title {
+            color: var(--text-white);
+        }
+
+        .slide-1 .main-title .highlight {
+            color: var(--neon-yellow);
+            text-shadow: 0 0 30px rgba(204, 255, 0, 0.5);
+        }
+
+        .slide-1 .character {
+            background: linear-gradient(180deg, var(--neon-orange) 0%, var(--neon-magenta) 50%, var(--neon-purple) 100%);
+            clip-path: polygon(30% 20%, 70% 20%, 85% 100%, 15% 100%);
+        }
+
+        /* Слайд 2 - Тёмный с неоном */
+        .slide-2 {
+            background: linear-gradient(180deg, #0A1628 0%, #1A0A28 100%);
+        }
+
+        .slide-2 .main-title {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 40px rgba(0, 255, 255, 0.4);
+        }
+
+        .slide-2 .vertical-text {
+            color: var(--neon-magenta);
+        }
+
+        .slide-2 .character {
+            background: linear-gradient(180deg, var(--neon-cyan) 0%, var(--neon-purple) 100%);
+            clip-path: polygon(25% 15%, 75% 15%, 90% 100%, 10% 100%);
+        }
+
+        /* Слайд 3 - Оранжевый акцент */
+        .slide-3 {
+            background: linear-gradient(180deg, #1A0F0A 0%, #0A1628 100%);
+        }
+
+        .slide-3 .main-title {
+            color: var(--neon-orange);
+            text-shadow: 0 0 40px rgba(255, 107, 0, 0.4);
+        }
+
+        .slide-3 .slide-number {
+            color: var(--neon-orange);
+        }
+
+        .slide-3 .character {
+            background: linear-gradient(180deg, var(--neon-yellow) 0%, var(--neon-orange) 50%, var(--neon-pink) 100%);
+            clip-path: polygon(20% 25%, 80% 25%, 95% 100%, 5% 100%);
+        }
+
+        /* Слайд 4 - Пурпурный */
+        .slide-4 {
+            background: linear-gradient(180deg, #0A1628 0%, #1A0A28 100%);
+        }
+
+        .slide-4 .main-title {
+            color: var(--neon-magenta);
+            text-shadow: 0 0 40px rgba(255, 0, 255, 0.4);
+        }
+
+        .slide-4 .character {
+            background: linear-gradient(180deg, var(--neon-pink) 0%, var(--neon-purple) 50%, var(--neon-cyan) 100%);
+            clip-path: polygon(15% 20%, 85% 20%, 100% 100%, 0% 100%);
+        }
+
+        /* Метки */
+        .tag {
+            display: inline-block;
+            font-size: 10px;
+            letter-spacing: 1px;
+            padding: 4px 8px;
+            border: 1px solid currentColor;
+            margin-right: 8px;
+            margin-top: 15px;
+        }
+
+        /* Описание */
+        .description {
+            font-size: 11px;
+            line-height: 1.6;
+            color: var(--text-muted);
+            max-width: 200px;
+            margin-top: 20px;
+        }
+
+        /* Декоративная точка */
+        .dot {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--neon-yellow);
+            margin-left: 10px;
+            box-shadow: 0 0 20px var(--neon-yellow);
+        }
+
+        /* Китайские/японские иероглифы */
+        .asian-text {
+            font-size: 24px;
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            opacity: 0.8;
+        }
+
+        /* Неоновая линия */
+        .neon-line {
+            position: absolute;
+            height: 2px;
+            width: 60px;
+            background: linear-gradient(90deg, var(--neon-cyan), transparent);
+            box-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        /* Анимации */
+        @keyframes glow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .glow {
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes scan {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100vh); }
+        }
+
+        .scan-line {
+            position: fixed;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--neon-cyan), transparent);
+            opacity: 0.3;
+            animation: scan 4s linear infinite;
+        }
+
+        /* Сетка overlay */
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+        }
+
+        /* Отдельный полноэкранный слайд */
+        .slide-full {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            background: var(--bg-primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px;
+        }
+
+        .slide-full .main-title {
+            font-size: 120px;
+            text-align: center;
+        }
+
+        .slide-full .subtitle {
+            font-size: 18px;
+            letter-spacing: 8px;
+            color: var(--text-muted);
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Сканирующая линия для эффекта -->
+    <div class="scan-line"></div>
+
+    <!-- Сетка из 4 слайдов как на референсе -->
+    <div class="presentation">
+
+        <!-- Слайд 01 -->
+        <div class="slide slide-1">
+            <div class="grid-overlay"></div>
+            <div class="lab-header">J_Color Laboratory</div>
+            <div class="slide-number">01 <span>_2024.4</span></div>
+
+            <div class="vertical-text left">UNREST</div>
+
+            <h1 class="main-title">
+                SN<span class="highlight">O</span>FF<span class="dot"></span>
+            </h1>
+
+            <div class="tag">Colorful</div>
+            <div class="tag">Light</div>
+
+            <p class="description">
+                Astronaut,<br>
+                Lonely walker
+            </p>
+
+            <div class="character"></div>
+        </div>
+
+        <!-- Слайд 02 -->
+        <div class="slide slide-2">
+            <div class="grid-overlay"></div>
+            <div class="lab-header">J_Color Laboratory</div>
+            <div class="slide-number" style="color: var(--neon-cyan);">02 <span>_2024.4</span></div>
+
+            <div class="vertical-text right">RAINED</div>
+
+            <h1 class="main-title">
+                YONG<br>TOO
+            </h1>
+
+            <div class="tag" style="border-color: var(--neon-cyan); color: var(--neon-cyan);">Light</div>
+
+            <p class="description">
+                Astronaut,<br>
+                Lonely walker
+            </p>
+
+            <div class="character"></div>
+        </div>
+
+        <!-- Слайд 03 -->
+        <div class="slide slide-3">
+            <div class="grid-overlay"></div>
+            <div class="lab-header">J_Color Laboratory</div>
+            <div class="slide-number">03 <span>_2024.4</span></div>
+
+            <div class="vertical-text left" style="color: var(--neon-orange);">RAINED</div>
+
+            <h1 class="main-title">
+                UN<br>REST
+            </h1>
+
+            <div class="asian-text">不测</div>
+
+            <div class="character"></div>
+        </div>
+
+        <!-- Слайд 04 -->
+        <div class="slide slide-4">
+            <div class="grid-overlay"></div>
+            <div class="lab-header">J_Color Laboratory</div>
+            <div class="slide-number" style="color: var(--neon-magenta);">04 <span>_2024.4</span></div>
+
+            <div class="vertical-text right" style="color: var(--neon-magenta);">UNREST</div>
+
+            <h1 class="main-title glow">
+                itsokid
+            </h1>
+
+            <div class="asian-text" style="color: var(--neon-pink);">不测</div>
+
+            <div class="neon-line" style="bottom: 100px; right: 30px;"></div>
+
+            <div class="character"></div>
+        </div>
+
+    </div>
+
+    <!-- Пример полноэкранного слайда -->
+    <div class="slide-full">
+        <div class="grid-overlay"></div>
+        <div class="vertical-text left" style="font-size: 100px; color: var(--neon-yellow);">DESIGN</div>
+        <div class="vertical-text right" style="font-size: 100px; color: var(--neon-magenta);">SYSTEM</div>
+
+        <h1 class="main-title" style="background: linear-gradient(90deg, var(--neon-yellow), var(--neon-magenta), var(--neon-cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            CYBER<br>PUNK
+        </h1>
+        <p class="subtitle">PRESENTATION TEMPLATE</p>
+
+        <div class="neon-line" style="bottom: 60px; left: 50%; transform: translateX(-50%); width: 200px;"></div>
+    </div>
+
+</body>
+</html>
